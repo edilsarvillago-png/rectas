@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Interactiva: Rectas y sus Ecuaciones - Colegio Montano</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  <style>
+    :root {
+      --azul-principal: #1269A8;
+      --amarillo-brillante: #F7D615;
+      --verde-grisaceo: #54887D;
+      --azul-claro: #88B5C7;
+      --verde-oliva: #A6B046;
+      --blanco-suave: #F2F5E9;
+      --texto-oscuro: #1E293B;
+      --blanco-puro: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--blanco-suave);
+      color: var(--texto-oscuro);
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    .board-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      background: var(--blanco-puro);
+      border: 3px solid var(--amarillo-brillante);
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(18, 105, 168, 0.14);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Encabezado Institucional */
+    .board-header {
+      background: linear-gradient(135deg, #1269A8 0%, #0e5285 100%);
+      color: var(--blanco-puro);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 4px solid var(--amarillo-brillante);
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .inst-logo {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      background: var(--blanco-puro);
+      border-radius: 10px;
+      padding: 4px;
+      border: 2px solid var(--amarillo-brillante);
+      flex-shrink: 0;
+    }
+
+    .header-titles h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+
+    .header-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+
+    .meta-badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(247, 214, 21, 0.5);
+    }
+
+    .fullscreen-btn {
+      background-color: var(--amarillo-brillante);
+      color: #0F2942;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .fullscreen-btn:hover {
+      background-color: #ffe02e;
+      transform: translateY(-1px);
+    }
+
+    /* Barra de Pestañas */
+    .tabs-nav {
+      display: flex;
+      background-color: #e6eef2;
+      border-bottom: 2px solid var(--azul-claro);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 130px;
+      padding: 14px 16px;
+      border: none;
+      background: transparent;
+      color: var(--texto-oscuro);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 4px solid transparent;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      background-color: rgba(136, 181, 199, 0.28);
+      color: var(--azul-principal);
+    }
+
+    .tab-btn.active {
+      background-color: var(--azul-principal);
+      color: var(--blanco-puro);
+      border-bottom: 4px solid var(--amarillo-brillante);
+    }
+
+    /* Contenido de Pestañas */
+    .tab-content {
+      display: none;
+      padding: 26px;
+      background-color: var(--blanco-suave);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--verde-grisaceo);
+    }
+
+    .section-header h2 {
+      color: var(--azul-principal);
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .section-header p {
+      color: #475569;
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    /* Tarjetas Teóricas */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: var(--blanco-puro);
+      border: 2px solid var(--verde-grisaceo);
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h3 {
+      color: var(--verde-grisaceo);
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed var(--azul-claro);
+      padding-bottom: 6px;
+    }
+
+    .formula-box {
+      background: rgba(136, 181, 199, 0.22);
+      border-left: 4px solid var(--azul-principal);
+      padding: 10px 14px;
+      margin: 10px 0;
+      border-radius: 6px;
+      font-weight: 600;
+      overflow-x: auto;
+    }
+
+    .theory-list {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+
+    .theory-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Etiquetas de Nivel */
+    .level-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 24px 0 14px 0;
+    }
+
+    .level-badge {
+      background-color: var(--verde-oliva);
+      color: var(--blanco-puro);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .level-title {
+      color: var(--verde-grisaceo);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    /* Tarjetas de Ejemplos */
+    .example-card {
+      background: var(--blanco-puro);
+      border: 2px solid var(--verde-grisaceo);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .example-problem {
+      font-weight: 700;
+      color: var(--azul-principal);
+      margin-bottom: 10px;
+      font-size: 1.02rem;
+    }
+
+    .example-steps {
+      background: #f8fafc;
+      border-left: 4px solid var(--verde-oliva);
+      padding: 12px 16px;
+      border-radius: 6px;
+    }
+
+    .example-steps p {
+      margin-bottom: 6px;
+    }
+
+    .verify-tag {
+      display: inline-block;
+      margin-top: 6px;
+      background: rgba(166, 176, 70, 0.22);
+      color: #3f4614;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    /* Tarjetas de Ejercicios y Evaluación */
+    .exercise-card {
+      background: rgba(136, 181, 199, 0.22);
+      border: 2px solid var(--verde-grisaceo);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .exercise-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .exercise-text {
+      font-weight: 600;
+      color: var(--texto-oscuro);
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .toggle-sol-btn {
+      background-color: var(--azul-principal);
+      color: var(--blanco-puro);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-sol-btn:hover {
+      background-color: #0d4f80;
+    }
+
+    .solution-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      background-color: var(--blanco-puro);
+      border: 1.5px solid var(--azul-claro);
+      border-left: 5px solid var(--amarillo-brillante);
+      border-radius: 8px;
+    }
+
+    .solution-box.visible {
+      display: block;
+    }
+
+    /* Reflexión Crítica */
+    .reflection-card {
+      background: var(--blanco-puro);
+      border: 2px solid var(--verde-grisaceo);
+      border-left: 6px solid var(--azul-principal);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .reflection-card h4 {
+      color: var(--azul-principal);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .reflection-guide {
+      font-size: 0.9rem;
+      color: var(--verde-grisaceo);
+      font-style: italic;
+    }
+
+    /* Fullscreen adjustments */
+    .board-container:fullscreen {
+      max-width: 100%;
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 680px) {
+      .board-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .tab-content {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="board-container" id="digitalBoard">
+    <!-- Encabezado -->
+    <header class="board-header">
+      <div class="header-left">
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyEop0yf6lZ7Jk9MILZxF1rBj4Oqs5esyhIQ&s"
+          alt="Logo Colegio Montano"
+          class="inst-logo"
+        />
+        <div class="header-titles">
+          <h1>Rectas, Ecuaciones de Rectas, Paralelas y Perpendiculares</h1>
+          <div class="header-meta">
+            <span class="meta-badge"><strong>Nivel:</strong> Cuarto Bachillerato</span>
+            <span class="meta-badge"><strong>Área:</strong> Matemática / Geometría Analítica</span>
+            <span class="meta-badge"><strong>Guía Interactiva</strong></span>
+          </div>
+        </div>
+      </div>
+      <button class="fullscreen-btn" id="fullscreenBtn" onclick="toggleFullScreen()">
+        ⛶ Pantalla Completa
+      </button>
+    </header>
+
+    <!-- Navegación por Pestañas -->
+    <nav class="tabs-nav" role="tablist">
+      <button class="tab-btn active" onclick="openTab(event, 'teoria')">1. Teoría</button>
+      <button class="tab-btn" onclick="openTab(event, 'ejemplos')">2. Ejemplos (15)</button>
+      <button class="tab-btn" onclick="openTab(event, 'ejercicios')">3. Ejercicios (15)</button>
+      <button class="tab-btn" onclick="openTab(event, 'reflexion')">4. Reflexión</button>
+      <button class="tab-btn" onclick="openTab(event, 'evaluacion')">5. Evaluación</button>
+    </nav>
+
+    <!-- PESTAÑA 1: TEORÍA -->
+    <section id="teoria" class="tab-content active">
+      <div class="section-header">
+        <h2>Fundamentos Teóricos de la Línea Recta en el Plano Cartesiano</h2>
+        <p>Definiciones formales, formas algebraicas de la ecuación lineal y criterios analíticos de paralelismo y perpendicularidad.</p>
+      </div>
+
+      <div class="theory-grid">
+        <div class="card">
+          <h3>1. Definición y Pendiente de una Recta ($m$)</h3>
+          <p>Una <strong>línea recta</strong> es el lugar geométrico de todos los puntos $(x, y)$ del plano cartesiano tales que, tomados dos puntos distintos cualesquiera $P_1(x_1, y_1)$ y $P_2(x_2, y_2)$, la razón de cambio entre sus ordenadas y sus abscisas permanece constante.</p>
+          <div class="formula-box">
+            $$m = \frac{y_2 - y_1}{x_2 - x_1}, \quad \text{con } x_1 \neq x_2$$
+          </div>
+          <ul class="theory-list">
+            <li><strong>$m > 0$:</strong> Recta creciente (ángulo de inclinación agudo).</li>
+            <li><strong>$m < 0$:</strong> Recta decreciente (ángulo de inclinación obtuso).</li>
+            <li><strong>$m = 0$:</strong> Recta horizontal (paralela al eje $x$, forma $y = b$).</li>
+            <li><strong>$m$ indefinida ($x_1 = x_2$):</strong> Recta vertical (paralela al eje $y$, forma $x = a$).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>2. Formas de la Ecuación de la Recta</h3>
+          <p>Dependiendo de los datos conocidos, la ecuación de una recta se expresa en distintas formas equivalentes:</p>
+          <div class="formula-box">
+            <strong>Punto - Pendiente:</strong><br/>
+            $$y - y_1 = m(x - x_1)$$
+          </div>
+          <div class="formula-box">
+            <strong>Pendiente - Ordenada al origen:</strong><br/>
+            $$y = mx + b$$
+            <small>Donde $b$ es el intercepto con el eje $y$, es decir, el punto $(0, b)$.</small>
+          </div>
+          <div class="formula-box">
+            <strong>Forma General o Estándar:</strong><br/>
+            $$Ax + By + C = 0$$
+            <small>Con $A, B, C \in \mathbb{R}$ y $A, B$ no simultáneamente nulos. Si $B \neq 0$, su pendiente es $m = -\frac{A}{B}$.</small>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>3. Ecuación Simétrica (Canónica)</h3>
+          <p>Cuando se conocen ambos interceptos con los ejes coordenados: el intercepto en $x$ en $(a, 0)$ y el intercepto en $y$ en $(0, b)$, con $a \neq 0$ y $b \neq 0$:</p>
+          <div class="formula-box">
+            $$\frac{x}{a} + \frac{y}{b} = 1$$
+          </div>
+          <p><strong>Procedimiento de conversión:</strong> Para pasar de la forma general $Ax + By = -C$ a la forma simétrica, se divide toda la igualdad entre $-C$.</p>
+        </div>
+
+        <div class="card">
+          <h3>4. Rectas Paralelas y Perpendiculares</h3>
+          <p>Sean $L_1$ y $L_2$ dos rectas no verticales con pendientes $m_1$ y $m_2$, respectivamente:</p>
+          <div class="formula-box">
+            <strong>Criterio de Paralelismo ($L_1 \parallel L_2$):</strong><br/>
+            $$m_1 = m_2$$
+            <small>Tienen la misma inclinación y nunca se intersecan (si $b_1 \neq b_2$). Dos rectas verticales también son paralelas entre sí.</small>
+          </div>
+          <div class="formula-box">
+            <strong>Criterio de Perpendicularidad ($L_1 \perp L_2$):</strong><br/>
+            $$m_1 \cdot m_2 = -1 \quad \Longleftrightarrow \quad m_2 = -\frac{1}{m_1}$$
+            <small>Se intersecan formando un ángulo de $90^\circ$. Además, toda recta horizontal ($y = k$) es perpendicular a toda recta vertical ($x = h$).</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: EJEMPLOS RESUELTOS -->
+    <section id="ejemplos" class="tab-content">
+      <div class="section-header">
+        <h2>Ejemplos Resueltos Paso a Paso</h2>
+        <p>15 problemas desarrollados y verificados con rigor algebraico, organizados en tres niveles de complejidad.</p>
+      </div>
+
+      <!-- NIVEL BÁSICO -->
+      <div class="level-header">
+        <span class="level-badge">Nivel Básico</span>
+        <span class="level-title">Cálculo de pendientes y formas directas de la recta</span>
+      </div>
+
+      <div class="example-card">
+        <div class="example-problem">Ejemplo B1: Calcula la pendiente de la recta que pasa por los puntos $A(-2, 3)$ y $B(4, 15)$.</div>
+        <div class="example-steps">
+          <p><strong>Paso 1:</strong> Identificamos las coordenadas: $x_1 = -2, y_1 = 3$ y $x_2 = 4, y_2 = 15$.</p>
+          <p><strong>Paso 2:</strong> Aplicamos la fórmula de la pendiente: $m = \frac{15 - 3}{4 - (-2)} = \frac{12}{6} = 2$.</p>
+          <span class="verify-tag">Verificación: Al avanzar $6$ unidades en $x$, $y$ sube $2(6) = 12$ unidades ($3 + 12 = 15$). Correcto.</span>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-problem">Ejemplo B2: Determina la ecuación en forma pendiente-ordenada al origen de la recta con pendiente $m = -3$ que pasa por el punto $(2, -1)$.</div>
+        <div class="example-steps">
+          <p><strong>Paso 1:</strong> Usamos la ecuación punto-pendiente: $y - (-1) = -3(x - 2)$.</p>
+          <p><strong>Paso 2:</strong> Simplificamos y despejamos $y$: $y + 1 = -3x + 6 \implies y = -3x + 5$.</p>
+          <span class="verify-tag">Verificación: Evaluamos $x = 2 \implies y = -3(2) + 5 = -1$. Cumple con el punto dado.</span>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-problem">Ejemplo B3: Escribe la ecuación general de la recta cuya pendiente es $m = \frac{2}{5}$ y su intercepto con el eje $y$ es $b = -4$.</div>
+        <div class="example-steps">
+          <p><strong>Paso 1:</strong> Partimos de $y = mx + b \implies y = \frac{2}{5}x - 4$.</p>
+          <p><strong>Paso 2:</strong> Multiplicamos toda la ecuación por $5$: $5y = 2x - 20$.</p>
+          <p><strong>Paso 3:</strong> Igualamos a cero con coeficiente principal positivo: $2x - 5y - 20 = 0$.</p>
+          <span class="verify-tag">Verificación: Para $x = 0 \implies -5y - 20 = 0 \implies y = -4$; pendiente $m = -A/B = -2/(-5) = 2/5$.</span>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-problem">Ejemplo B4: Dada la ecuación general $3x + 4y - 12 = 0$, determina su pendiente y sus intersecciones con los ejes coordenados.</div>
+        <div class="example-steps">
+          <p><strong>Paso 1:</strong> Despejamos $y$: $4y = -3x + 12 \implies y = -\frac{3}{4}x + 3$. Así, $m = -\frac{3}{4}$ y el intercepto en $y$ es $(0, 3)$.</p>
+          <p><strong>Paso 2:</strong> Para el intercepto en $x$, hacemos $y = 0$: $3x - 12 = 0 \implies x = 4$, punto $(4, 0)$.</p>
+          <span class="verify-tag">Verificación: $3(4) + 4(0) - 12 = 0$ y $3(0) + 4(3) - 12 = 0$.</span>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-problem">Ejemplo B5: Determina si las rectas $L_1: 2x - y + 7 = 0$ y $L_2: y = 2x - 3$ son paralelas, perpendiculares u oblicuas.</div>
+        <div class="example-steps">
+          <p><strong>Paso 1:</strong> Hallamos la pendiente de $L_1$ despejando $y$: $y = 2x + 7 \implies m_1 = 2$.</p>
+          <p><strong>Paso 2:</strong> Identificamos la pendiente de $L_2$: $m_2 = 2$.</p>
+          <p><strong>Paso 3:</strong> Como $m_1 = m_2 = 2$ y tienen distinta ordenada al origen ($7 \neq -3$), las rectas son <strong>paralelas</strong>.</p>
+          <span class="verify-tag">Verificación: $m_1 = m_2$ satisface el criterio de paralelismo $L_1 \parallel L_2$.</span>
+        </div>
+      </div>
+
+      <!-- NIVEL INTERMEDIO -->
+      <div class="level-header">
+        <span class="level-badge">Nivel Intermedio</span>
+        <span class="level-title">Construcción de rectas paralelas, perpendiculares y forma simétrica</span>
+      </div>
+
+      <div class="example-card">
+        <div class="example-problem">Ejemplo I1: Halla la ecuación general de la recta que pasa por los puntos $P(-3, 5)$ y $Q(3, -1)$.</div>
+        <div class="example-steps">
+          <p><strong>Paso 1:</strong> Calculamos la pendiente: $m = \frac{-1 - 5}{3 - (-3)} = \frac{-6}{6} = -1$.</p>
+          <p><strong>Paso 2:</strong> Aplicamos punto-pendiente con $P(-3, 5)$: $y - 5 = -1(x + 3) \implies y - 5 = -x - 3$.</p>
+          <p><strong>Paso 3:</strong> Reordenamos a forma general: $x + y - 2 = 0$.</p>
+          <span class="verify-tag">Verificación: En $P$: $-3 + 5 - 2 = 0$. En $Q$: $3 + (-1) - 2 = 0$.</span>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-problem">Ejemplo I2: Encuentra la ecuación pendiente-ordenada de la recta que pasa por $(4, -2)$ y es paralela a la recta $3x - 2y = 8$.</div>
+        <div class="example-steps">
+          <p><strong>Paso 1:</strong> Despejamos $y$ en la recta dada: $-2y = -3x + 8 \implies y = \frac{3}{2}x - 4$, por lo que $m_1 = \frac{3}{2}$.</p>
+          <p><strong>Paso 2:</strong> Por paralelismo, $m_2 = \frac{3}{2}$. Usamos punto-pendiente en $(4, -2)$:</p>
+          <p>$$y - (-2) = \frac{3}{2}(x - 4) \implies y + 2 = \frac{3}{2}x - 6 \implies y = \frac{3}{2}x - 8$$</p>
+          <span class="verify-tag">Verificación: Para $x = 4$, $y = \frac{3}{2}(4) - 8 = 6 - 8 = -2$.</span>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-problem">Ejemplo I3: Halla la ecuación general de la recta que pasa por $(-6, 1)$ y es perpendicular a la recta $2x + 3y - 9 = 0$.</div>
+        <div class="example-steps">
+          <p><strong>Paso 1:</strong> Obtenemos la pendiente de la recta dada: $3y = -2x + 9 \implies y = -\frac{2}{3}x + 3$, entonces $m_1 = -\frac{2}{3}$.</p>
+          <p><strong>Paso 2:</strong> Aplicamos perpendicularidad: $m_2 = -\frac{1}{-2/3} = \frac{3}{2}$.</p>
+          <p><strong>Paso 3:</strong> Construimos la recta pasando por $(-6, 1)$: $y - 1 = \frac{3}{2}(x + 6) \implies 2y - 2 = 3x + 18 \implies 3x - 2y + 20 = 0$.</p>
+          <span class="verify-tag">Verificación: $m_1 \cdot m_2 = (-\frac{2}{3})(\frac{3}{2}) = -1$, y $3(-6) - 2(1) + 20 = 0$.</span>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-problem">Ejemplo I4: Expresa la recta $5x - 2y + 10 = 0$ en su forma simétrica y grafica mentalmente sus cortes con los ejes.</div>
+        <div class="example-steps">
+          <p><strong>Paso 1:</strong> Trasladamos el término independiente: $5x - 2y = -10$.</p>
+          <p><strong>Paso 2:</strong> Dividimos toda la ecuación entre $-10$: $\frac{5x}{-10} - \frac{2y}{-10} = \frac{-10}{-10}$.</p>
+          <p><strong>Paso 3:</strong> Simplificamos fracciones: $\frac{x}{-2} + \frac{y}{5} = 1$. Corta al eje $x$ en $(-2, 0)$ y al eje $y$ en $(0, 5)$.</p>
+          <span class="verify-tag">Verificación: Sustituyendo $(-2, 0)$ en $5x - 2y + 10 = 0 \implies 5(-2) + 10 = 0$.</span>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-problem">Ejemplo I5: Determina el valor del parámetro $k$ para que la recta $kx + 6y - 12 = 0$ sea perpendicular a la recta $4x - 2y + 5 = 0$.</div>
+        <div class="example-steps">
+          <p><strong>Paso 1:</strong> Pendiente de la primera recta: $6y = -kx + 12 \implies m_1 = -\frac{k}{6}$.</p>
+          <p><strong>Paso 2:</strong> Pendiente de la segunda recta: $2y = 4x + 5 \implies m_2 = 2$.</p>
+          <p><strong>Paso 3:</strong> Condición $m_1 \cdot m_2 = -1 \implies \left(-\frac{k}{6}\right)(2) = -1 \implies -\frac{k}{3} = -1 \implies k = 3$.</p>
+          <span class="verify-tag">Verificación: Si $k = 3$, $m_1 = -3/6 = -1/2$, y $(-1/2)(2) = -1$.</span>
+        </div>
+      </div>
+
+      <!-- NIVEL AVANZADO -->
+      <div class="level-header">
+        <span class="level-badge">Nivel Avanzado</span>
+        <span class="level-title">Síntesis geométrica, parámetros, mediatrices y rectas especiales</span>
+      </div>
+
+      <div class="example-card">
+        <div class="example-problem">Ejemplo A1: Halla la ecuación general de la <strong>mediatriz</strong> del segmento cuyos extremos son $A(-2, -3)$ y $B(6, 1)$.</div>
+        <div class="example-steps">
+          <p><strong>Paso 1:</strong> La mediatriz pasa por el punto medio $M$ de $AB$: $M = \left(\frac{-2 + 6}{2}, \frac{-3 + 1}{2}\right) = (2, -1)$.</p>
+          <p><strong>Paso 2:</strong> Calculamos la pendiente del segmento $AB$: $m_{AB} = \frac{1 - (-3)}{6 - (-2)} = \frac{4}{8} = \frac{1}{2}$.</p>
+          <p><strong>Paso 3:</strong> Como la mediatriz es perpendicular a $AB$, su pendiente es $m_{\perp} = -2$.</p>
+          <p><strong>Paso 4:</strong> Ecuación con $M(2, -1)$ y $m_{\perp} = -2$: $y - (-1) = -2(x - 2) \implies y + 1 = -2x + 4 \implies 2x + y - 3 = 0$.</p>
+          <span class="verify-tag">Verificación: $M(2, -1)$ cumple $2(2) + (-1) - 3 = 0$, y $m_{AB} \cdot m_{\perp} = (1/2)(-2) = -1$.</span>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-problem">Ejemplo A2: Una recta pasa por el punto de intersección de $L_1: 2x + y - 5 = 0$ y $L_2: x - y - 1 = 0$, y es paralela a $L_3: 4x + 2y + 9 = 0$. Determina su ecuación general.</div>
+        <div class="example-steps">
+          <p><strong>Paso 1:</strong> Resolvemos el sistema entre $L_1$ y $L_2$ sumando ambas ecuaciones: $(2x + y - 5) + (x - y - 1) = 0 \implies 3x - 6 = 0 \implies x = 2$. Sustituyendo en $L_2$: $2 - y - 1 = 0 \implies y = 1$. Punto de intersección: $(2, 1)$.</p>
+          <p><strong>Paso 2:</strong> Obtenemos la pendiente de $L_3$: $2y = -4x - 9 \implies m_3 = -2$.</p>
+          <p><strong>Paso 3:</strong> Construimos la recta paralela ($m = -2$) por $(2, 1)$: $y - 1 = -2(x - 2) \implies 2x + y - 5 = 0$.</p>
+          <span class="verify-tag">Verificación: La recta resultante coincide con $L_1$, que efectivamente pasa por $(2, 1)$ y tiene pendiente $-2$.</span>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-problem">Ejemplo A3: Determina los valores de $k$ para los cuales las rectas $(k - 1)x + 3y - 4 = 0$ y $2x + (k + 2)y + 1 = 0$ son paralelas.</div>
+        <div class="example-steps">
+          <p><strong>Paso 1:</strong> Expresamos ambas pendientes (asumiendo $k \neq -2$): $m_1 = -\frac{k - 1}{3}$ y $m_2 = -\frac{2}{k + 2}$.</p>
+          <p><strong>Paso 2:</strong> Igualamos pendientes: $-\frac{k - 1}{3} = -\frac{2}{k + 2} \implies (k - 1)(k + 2) = 6$.</p>
+          <p><strong>Paso 3:</strong> Desarrollamos la cuadrática: $k^2 + k - 2 = 6 \implies k^2 + k - 8 = 0$.</p>
+          <p><strong>Paso 4:</strong> Aplicamos fórmula general: $k = \frac{-1 \pm \sqrt{1 - 4(1)(-8)}}{2} = \frac{-1 \pm \sqrt{33}}{2}$.</p>
+          <span class="verify-tag">Verificación: Ninguna raíz es $-2$ y las razones de los términos independientes $\frac{-4}{1} \neq \frac{k-1}{2}$ garantizan que no sean coincidentes.</span>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-problem">Ejemplo A4: Demuestra analíticamente si los puntos $A(-1, -2)$, $B(3, 0)$ y $C(1, 4)$ forman un triángulo rectángulo, y halla la ecuación de la recta que contiene a su hipotenusa.</div>
+        <div class="example-steps">
+          <p><strong>Paso 1:</strong> Calculamos las pendientes de los tres lados:</p>
+          <p>$$m_{AB} = \frac{0 - (-2)}{3 - (-1)} = \frac{2}{4} = \frac{1}{2}; \quad m_{BC} = \frac{4 - 0}{1 - 3} = \frac{4}{-2} = -2; \quad m_{AC} = \frac{4 - (-2)}{1 - (-1)} = \frac{6}{2} = 3$$</p>
+          <p><strong>Paso 2:</strong> Verificamos perpendicularidad: $m_{AB} \cdot m_{BC} = \left(\frac{1}{2}\right)(-2) = -1$. Por tanto, el ángulo recto está en el vértice $B(3, 0)$ y la hipotenusa es el lado $AC$.</p>
+          <p><strong>Paso 3:</strong> Ecuación de la hipotenusa $AC$ ($m_{AC} = 3$, pasa por $C(1, 4)$): $y - 4 = 3(x - 1) \implies 3x - y + 1 = 0$.</p>
+          <span class="verify-tag">Verificación: $A(-1, -2)$ cumple $3(-1) - (-2) + 1 = 0$ y $C(1, 4)$ cumple $3(1) - 4 + 1 = 0$.</span>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-problem">Ejemplo A5: Halla la ecuación de la recta que pasa por $P(3, 2)$ y forma con los semiejes coordenados positivos un triángulo de área igual a $12\text{ u}^2$.</div>
+        <div class="example-steps">
+          <p><strong>Paso 1:</strong> Usamos la forma simétrica $\frac{x}{a} + \frac{y}{b} = 1$, con $a > 0$ y $b > 0$.</p>
+          <p><strong>Paso 2:</strong> El área del triángulo rectángulo con los ejes es $\frac{a \cdot b}{2} = 12 \implies ab = 24 \implies b = \frac{24}{a}$.</p>
+          <p><strong>Paso 3:</strong> Como pasa por $P(3, 2)$: $\frac{3}{a} + \frac{2}{24/a} = 1 \implies \frac{3}{a} + \frac{a}{12} = 1$. Multiplicamos por $12a$:</p>
+          <p>$$36 + a^2 = 12a \implies a^2 - 12a + 36 = 0 \implies (a - 6)^2 = 0 \implies a = 6$$</p>
+          <p><strong>Paso 4:</strong> Entonces $b = \frac{24}{6} = 4$. La recta es $\frac{x}{6} + \frac{y}{4} = 1$, o en forma general: $2x + 3y - 12 = 0$.</p>
+          <span class="verify-tag">Verificación: Pasa por $(3, 2)$ pues $2(3) + 3(2) - 12 = 0$, y el área es $\frac{6 \times 4}{2} = 12\text{ u}^2$.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: EJERCICIOS PRÁCTICOS -->
+    <section id="ejercicios" class="tab-content">
+      <div class="section-header">
+        <h2>Ejercicios Prácticos para Trabajo Autónomo</h2>
+        <p>Resuelve los 15 problemas en tu cuaderno y utiliza los botones individuales para verificar tu procedimiento.</p>
+      </div>
+
+      <!-- BÁSICOS -->
+      <div class="level-header">
+        <span class="level-badge">Nivel Básico</span>
+        <span class="level-title">Práctica 1 a 5</span>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text">1. Calcula la pendiente y el tipo de inclinación de la recta que pasa por los puntos $M(5, -2)$ y $N(-1, 10)$.</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-e1', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-e1">
+          <p><strong>Procedimiento:</strong> $m = \frac{10 - (-2)}{-1 - 5} = \frac{12}{-6} = -2$.</p>
+          <p><strong>Respuesta:</strong> $m = -2$ (recta decreciente).</p>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text">2. Determina la ecuación en forma pendiente-ordenada al origen de la recta que pasa por $(-4, 3)$ y tiene pendiente $m = \frac{1}{2}$.</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-e2', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-e2">
+          <p><strong>Procedimiento:</strong> $y - 3 = \frac{1}{2}(x + 4) \implies y - 3 = \frac{1}{2}x + 2 \implies y = \frac{1}{2}x + 5$.</p>
+          <p><strong>Respuesta:</strong> $y = \frac{1}{2}x + 5$.</p>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text">3. Escribe la ecuación general de la recta que pasa por $(0, -6)$ y tiene pendiente $m = -\frac{4}{3}$.</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-e3', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-e3">
+          <p><strong>Procedimiento:</strong> $y = -\frac{4}{3}x - 6 \implies 3y = -4x - 18 \implies 4x + 3y + 18 = 0$.</p>
+          <p><strong>Respuesta:</strong> $4x + 3y + 18 = 0$.</p>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text">4. Dada la recta $5x - 3y - 15 = 0$, determina su pendiente y sus intersecciones con los ejes $x$ y $y$.</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-e4', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-e4">
+          <p><strong>Procedimiento:</strong> $y = \frac{5}{3}x - 5 \implies m = \frac{5}{3}$, corte en $y$: $(0, -5)$. Si $y = 0 \implies 5x = 15 \implies x = 3$, corte en $x$: $(3, 0)$.</p>
+          <p><strong>Respuesta:</strong> $m = \frac{5}{3}$; interceptos en $(3, 0)$ y $(0, -5)$.</p>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text">5. Determina la ecuación de la recta horizontal y de la recta vertical que pasan por el punto $P(-7, 9)$.</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-e5', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-e5">
+          <p><strong>Procedimiento:</strong> La recta horizontal mantiene constante $y = 9$ ($m = 0$). La recta vertical mantiene constante $x = -7$ ($m$ indefinida).</p>
+          <p><strong>Respuesta:</strong> Horizontal: $y = 9$; Vertical: $x = -7$.</p>
+        </div>
+      </div>
+
+      <!-- INTERMEDIOS -->
+      <div class="level-header">
+        <span class="level-badge">Nivel Intermedio</span>
+        <span class="level-title">Práctica 6 a 10</span>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text">6. Halla la ecuación general de la recta que pasa por los puntos $A(-5, -4)$ y $B(1, 8)$.</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-e6', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-e6">
+          <p><strong>Procedimiento:</strong> $m = \frac{8 - (-4)}{1 - (-5)} = \frac{12}{6} = 2$. Con $B(1, 8)$: $y - 8 = 2(x - 1) \implies 2x - y + 6 = 0$.</p>
+          <p><strong>Respuesta:</strong> $2x - y + 6 = 0$.</p>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text">7. Encuentra la ecuación pendiente-ordenada al origen de la recta que pasa por $(3, 4)$ y es paralela a $6x + 2y - 11 = 0$.</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-e7', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-e7">
+          <p><strong>Procedimiento:</strong> De $6x + 2y - 11 = 0 \implies y = -3x + \frac{11}{2} \implies m = -3$. Con $(3, 4)$: $y - 4 = -3(x - 3) \implies y = -3x + 13$.</p>
+          <p><strong>Respuesta:</strong> $y = -3x + 13$.</p>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text">8. Determina la ecuación general de la recta que pasa por $(-2, -5)$ y es perpendicular a $x - 4y + 8 = 0$.</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-e8', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-e8">
+          <p><strong>Procedimiento:</strong> De $x - 4y + 8 = 0 \implies y = \frac{1}{4}x + 2 \implies m_1 = \frac{1}{4}$. Perpendicular: $m_2 = -4$. Con $(-2, -5)$: $y + 5 = -4(x + 2) \implies 4x + y + 13 = 0$.</p>
+          <p><strong>Respuesta:</strong> $4x + y + 13 = 0$.</p>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text">9. Escribe la ecuación general de la recta cuyos interceptos con los ejes son $(6, 0)$ y $(0, -3)$ utilizando primero la forma simétrica.</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-e9', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-e9">
+          <p><strong>Procedimiento:</strong> Forma simétrica: $\frac{x}{6} + \frac{y}{-3} = 1$. Multiplicando por $6$: $x - 2y = 6 \implies x - 2y - 6 = 0$.</p>
+          <p><strong>Respuesta:</strong> $\frac{x}{6} - \frac{y}{3} = 1$ ; Forma general: $x - 2y - 6 = 0$.</p>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text">10. Calcula el valor de $a$ para que la recta que pasa por $(a, 3)$ y $(2, -5)$ sea paralela a la recta $4x + 2y - 7 = 0$.</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-e10', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-e10">
+          <p><strong>Procedimiento:</strong> La pendiente de $4x + 2y - 7 = 0$ es $m = -2$. Igualamos: $\frac{-5 - 3}{2 - a} = -2 \implies \frac{-8}{2 - a} = -2 \implies -8 = -4 + 2a \implies 2a = -4 \implies a = -2$.</p>
+          <p><strong>Respuesta:</strong> $a = -2$.</p>
+        </div>
+      </div>
+
+      <!-- AVANZADOS -->
+      <div class="level-header">
+        <span class="level-badge">Nivel Avanzado</span>
+        <span class="level-title">Práctica 11 a 15</span>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text">11. Halla la ecuación general de la mediatriz del segmento con extremos $P(4, -3)$ y $Q(-2, 7)$.</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-e11', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-e11">
+          <p><strong>Procedimiento:</strong> Punto medio $M = \left(\frac{4 - 2}{2}, \frac{-3 + 7}{2}\right) = (1, 2)$. Pendiente $m_{PQ} = \frac{7 - (-3)}{-2 - 4} = \frac{10}{-6} = -\frac{5}{3}$. Pendiente perpendicular $m_{\perp} = \frac{3}{5}$. Recta: $y - 2 = \frac{3}{5}(x - 1) \implies 5y - 10 = 3x - 3 \implies 3x - 5y + 7 = 0$.</p>
+          <p><strong>Respuesta:</strong> $3x - 5y + 7 = 0$.</p>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text">12. En el triángulo de vértices $A(1, 1)$, $B(5, 3)$ y $C(3, 7)$, determina la ecuación general de la <strong>altura</strong> trazada desde el vértice $C$ hacia el lado $AB$.</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-e12', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-e12">
+          <p><strong>Procedimiento:</strong> La altura desde $C$ es perpendicular a $AB$. $m_{AB} = \frac{3 - 1}{5 - 1} = \frac{2}{4} = \frac{1}{2}$. Así, $m_{\text{altura}} = -2$. Como pasa por $C(3, 7)$: $y - 7 = -2(x - 3) \implies 2x + y - 13 = 0$.</p>
+          <p><strong>Respuesta:</strong> $2x + y - 13 = 0$.</p>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text">13. Determina la ecuación de la recta que pasa por la intersección de $3x - 2y = 12$ y $x + 2y = 4$, y es perpendicular a $2x - 5y + 1 = 0$.</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-e13', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-e13">
+          <p><strong>Procedimiento:</strong> Sumando las dos primeras ecuaciones: $4x = 16 \implies x = 4$. Sustituyendo: $4 + 2y = 4 \implies y = 0$. Punto: $(4, 0)$. Pendiente de $2x - 5y + 1 = 0$ es $\frac{2}{5}$, por tanto $m_{\perp} = -\frac{5}{2}$. Ecuación: $y - 0 = -\frac{5}{2}(x - 4) \implies 5x + 2y - 20 = 0$.</p>
+          <p><strong>Respuesta:</strong> $5x + 2y - 20 = 0$.</p>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text">14. Halla los valores reales de $k$ para los cuales las rectas $kx + (k - 1)y - 18 = 0$ y $4x + 3y + 7 = 0$ sean perpendiculares.</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-e14', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-e14">
+          <p><strong>Procedimiento:</strong> Si $k \neq 1$, $m_1 = -\frac{k}{k - 1}$ y $m_2 = -\frac{4}{3}$. Producto de pendientes igual a $-1$: $\left(-\frac{k}{k - 1}\right)\left(-\frac{4}{3}\right) = -1 \implies \frac{4k}{3k - 3} = -1 \implies 4k = -3k + 3 \implies 7k = 3 \implies k = \frac{3}{7}$.</p>
+          <p><strong>Respuesta:</strong> $k = \frac{3}{7}$.</p>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text">15. Encuentra la ecuación general de la recta que pasa por $(2, -3)$ y cuya abscisa al origen (intercepto en $x$) es el doble de su ordenada al origen (intercepto en $y$), siendo ambos distintos de cero.</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-e15', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-e15">
+          <p><strong>Procedimiento:</strong> En forma simétrica $\frac{x}{a} + \frac{y}{b} = 1$, se cumple $a = 2b$. Sustituyendo el punto $(2, -3)$: $\frac{2}{2b} + \frac{-3}{b} = 1 \implies \frac{1}{b} - \frac{3}{b} = 1 \implies -\frac{2}{b} = 1 \implies b = -2$, y $a = -4$. Ecuación: $\frac{x}{-4} + \frac{y}{-2} = 1 \implies x + 2y + 4 = 0$.</p>
+          <p><strong>Respuesta:</strong> $x + 2y + 4 = 0$.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 4: REFLEXIÓN CRÍTICA -->
+    <section id="reflexion" class="tab-content">
+      <div class="section-header">
+        <h2>Preguntas de Reflexión Crítica</h2>
+        <p>Analiza, argumenta y justifica matemáticamente cada planteamiento antes de discutirlo en clase.</p>
+      </div>
+
+      <div class="reflection-card">
+        <h4>1. El criterio $m_1 \cdot m_2 = -1$ y los ejes coordenados</h4>
+        <p>El criterio algebraico de perpendicularidad establece que el producto de las pendientes de dos rectas perpendiculares es $-1$. Sin embargo, una recta horizontal ($y = 3$) y una recta vertical ($x = -2$) son claramente perpendiculares formando un ángulo de $90^\circ$, pero no satisfacen la ecuación $m_1 \cdot m_2 = -1$. ¿Por qué ocurre esta excepción matemática y qué hipótesis fundamental del teorema se está omitiendo si se intenta aplicar?</p>
+        <p class="reflection-guide">Enfoque de análisis: Evalúa el dominio de definición de la pendiente $m = \Delta y / \Delta x$ cuando $\Delta x = 0$.</p>
+      </div>
+
+      <div class="reflection-card">
+        <h4>2. Limitaciones de la forma simétrica $\frac{x}{a} + \frac{y}{b} = 1$</h4>
+        <p>Toda recta en el plano puede escribirse en forma general $Ax + By + C = 0$, pero no toda recta admite una representación en forma simétrica. Identifica exactamente qué familias de rectas en el plano cartesiano carecen de ecuación simétrica y justifica algebraicamente por qué es imposible obtenerla.</p>
+        <p class="reflection-guide">Enfoque de análisis: Examina qué ocurre cuando $C = 0$, $A = 0$ o $B = 0$ en la ecuación general.</p>
+      </div>
+
+      <div class="reflection-card">
+        <h4>3. Interpretación física y económica de rectas paralelas</h4>
+        <p>Supón que dos empresas de transporte ofrecen servicios modeledos por funciones lineales de costo total $C_1(x) = m_1 x + b_1$ y $C_2(x) = m_2 x + b_2$, donde $x$ representa los kilómetros recorridos. ¿Qué significa en términos prácticos que las gráficas de ambas funciones sean rectas paralelas distintas? ¿Existirá algún kilometraje en el que ambas empresas cobren exactamente lo mismo?</p>
+        <p class="reflection-guide">Enfoque de análisis: Relaciona la pendiente con el costo variable por kilómetro, el intercepto con el cargo fijo y la inconsistencia de un sistema lineal paralelo.</p>
+      </div>
+
+      <div class="reflection-card">
+        <h4>4. Invariancia de la pendiente bajo traslación de puntos</h4>
+        <p>Si se toman tres puntos distintos $P$, $Q$ y $R$ sobre una misma recta no vertical, ¿por qué el cálculo de la pendiente usando $P$ y $Q$ produce exactamente el mismo número real que usando $Q$ y $R$? Argumenta tu respuesta utilizando conceptos de geometría euclidiana (semejanza de triángulos).</p>
+        <p class="reflection-guide">Enfoque de análisis: Construye los triángulos rectángulos formados por los incrementos $\Delta x$ y $\Delta y$ y aplica el criterio Ángulo-Ángulo (AA).</p>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 5: EVALUACIÓN FORMATIVA -->
+    <section id="evaluacion" class="tab-content">
+      <div class="section-header">
+        <h2>Evaluación Formativa de Comprobación</h2>
+        <p>Resuelve esta evaluación integradora. Verifica cada ejercicio desplegando su solución paso a paso.</p>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text"><strong>Ítem 1 (Conceptual):</strong> Dada la recta $L: 3x - 5y + 15 = 0$, identifica su pendiente, su ordenada al origen y escribe la pendiente de cualquier recta perpendicular a $L$.</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-ev1', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-ev1">
+          <p><strong>Paso 1:</strong> Despejamos $y$ de $3x - 5y + 15 = 0$: $5y = 3x + 15 \implies y = \frac{3}{5}x + 3$.</p>
+          <p><strong>Paso 2:</strong> Pendiente de $L$: $m = \frac{3}{5}$. Ordenada al origen: $b = 3$ (punto $(0, 3)$).</p>
+          <p><strong>Paso 3:</strong> Pendiente perpendicular: $m_{\perp} = -\frac{1}{3/5} = -\frac{5}{3}$.</p>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text"><strong>Ítem 2 (Procedimental):</strong> Determina la ecuación general de la recta que pasa por $A(-4, 7)$ y es paralela a la recta que une los puntos $B(1, -2)$ y $C(5, 6)$.</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-ev2', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-ev2">
+          <p><strong>Paso 1:</strong> Calculamos la pendiente de $BC$: $m_{BC} = \frac{6 - (-2)}{5 - 1} = \frac{8}{4} = 2$.</p>
+          <p><strong>Paso 2:</strong> Al ser paralela, $m = 2$. Aplicamos punto-pendiente con $A(-4, 7)$: $y - 7 = 2(x + 4) \implies y - 7 = 2x + 8$.</p>
+          <p><strong>Paso 3:</strong> Forma general: $2x - y + 15 = 0$.</p>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text"><strong>Ítem 3 (Aplicación geométrica):</strong> Halla la ecuación pendiente-ordenada al origen de la recta perpendicular a $4x + 3y - 12 = 0$ que pasa por el punto medio del segmento con extremos $P(-2, 4)$ y $Q(10, -2)$.</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-ev3', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-ev3">
+          <p><strong>Paso 1:</strong> Punto medio $M = \left(\frac{-2 + 10}{2}, \frac{4 + (-2)}{2}\right) = (4, 1)$.</p>
+          <p><strong>Paso 2:</strong> Pendiente de la recta dada: $3y = -4x + 12 \implies m_1 = -\frac{4}{3}$. Pendiente perpendicular: $m_2 = \frac{3}{4}$.</p>
+          <p><strong>Paso 3:</strong> Ecuación con $M(4, 1)$: $y - 1 = \frac{3}{4}(x - 4) \implies y - 1 = \frac{3}{4}x - 3 \implies y = \frac{3}{4}x - 2$.</p>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text"><strong>Ítem 4 (Modelación lineal):</strong> Una planta purificadora registra que producir $200\text{ litros}$ cuesta $\text{Q } 550$ y producir $500\text{ litros}$ cuesta $\text{Q } 1,150$. Asumiendo un comportamiento lineal, determina la ecuación del costo $C(x)$ y calcula el costo fijo diario (cuando $x = 0$).</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-ev4', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-ev4">
+          <p><strong>Paso 1:</strong> Puntos $(200, 550)$ y $(500, 1150)$. Pendiente (costo unitario): $m = \frac{1150 - 550}{500 - 200} = \frac{600}{300} = 2\text{ Q/litro}$.</p>
+          <p><strong>Paso 2:</strong> Ecuación lineal: $C - 550 = 2(x - 200) \implies C(x) = 2x + 150$.</p>
+          <p><strong>Paso 3:</strong> Para $x = 0$, $C(0) = \text{Q } 150$ (costo fijo diario).</p>
+        </div>
+      </div>
+
+      <div class="exercise-card">
+        <div class="exercise-top">
+          <div class="exercise-text"><strong>Ítem 5 (Análisis paramétrico):</strong> Halla el valor de $k$ para que las rectas $(2k + 1)x - 4y + 9 = 0$ y $3x + 6y - 2 = 0$ sean paralelas.</div>
+          <button class="toggle-sol-btn" onclick="toggleSolution('sol-ev5', this)">Mostrar solución</button>
+        </div>
+        <div class="solution-box" id="sol-ev5">
+          <p><strong>Paso 1:</strong> Pendiente de la primera recta: $4y = (2k + 1)x + 9 \implies m_1 = \frac{2k + 1}{4}$.</p>
+          <p><strong>Paso 2:</strong> Pendiente de la segunda recta: $6y = -3x + 2 \implies m_2 = -\frac{3}{6} = -\frac{1}{2}$.</p>
+          <p><strong>Paso 3:</strong> Igualamos pendientes: $\frac{2k + 1}{4} = -\frac{1}{2} \implies 2k + 1 = -2 \implies 2k = -3 \implies k = -\frac{3}{2}$.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function openTab(evt, tabId) {
+      const contents = document.querySelectorAll('.tab-content');
+      contents.forEach(c => c.classList.remove('active'));
+
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(b => b.classList.remove('active'));
+
+      document.getElementById(tabId).classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+
+    function toggleSolution(solId, btn) {
+      const box = document.getElementById(solId);
+      const isVisible = box.classList.toggle('visible');
+      btn.textContent = isVisible ? 'Ocultar solución' : 'Mostrar solución';
+    }
+
+    function toggleFullScreen() {
+      const board = document.getElementById('digitalBoard');
+      const btn = document.getElementById('fullscreenBtn');
+      if (!document.fullscreenElement) {
+        board.requestFullscreen().then(() => {
+          btn.textContent = '✕ Salir de Pantalla Completa';
+        }).catch(() => {});
+      } else {
+        document.exitFullscreen().then(() => {
+          btn.textContent = '⛶ Pantalla Completa';
+        }).catch(() => {});
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const btn = document.getElementById('fullscreenBtn');
+      if (!document.fullscreenElement) {
+        btn.textContent = '⛶ Pantalla Completa';
+      }
+    });
+  </script>
+</body>
+</html>
